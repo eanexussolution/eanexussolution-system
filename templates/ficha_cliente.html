@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ficha de Anamnese - Terapia Capilar</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css"> 
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <img src="{{ url_for('static', filename='images/logo.jpg') }}" alt="Logo Espaço André Rincke" class="header-logo">
+            <h1>Ficha de Anamnese - Terapia Capilar</h1>
+            <p>Para que eu possa oferecer o tratamento capilar mais adequado e seguro para você, preciso entender seu histórico de saúde geral, suas queixas capilares e seus hábitos.</p>
+            <p>Todas as informações que você fornecer são confidenciais e fundamentais para personalizarmos seu tratamento.</p>
+            <p>Por favor, preencha esta ficha com atenção. Se tiver qualquer dúvida, é só me perguntar!</p>            
+        </header>
+
+        <form action="/submit" method="POST">
+            <section class="form-section">
+                <h2>1. Dados Pessoais</h2>
+                <div class="form-row">
+                    <div class="form-group" style="flex:2;">
+                        <label for="nome">Nome Completo:</label>
+                        <input type="text" id="nome" name="nome_completo" required>
+                    </div>
+                    <div class="form-group" style="flex:1; max-width: 160px; min-width: 120px;">
+                        <label for="sexo">Sexo:</label>
+                        <select id="sexo" name="sexo" required>
+                            <option value="" disabled selected>Selecione</option>
+                            <option value="Feminino">Feminino</option>
+                            <option value="Masculino">Masculino</option>
+                            <option value="Prefiro não informar">Prefiro não informar</option>
+                        </select>
+                    </div>
+                </div>  
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="data_nascimento">Data de Nascimento:</label>
+                        <input type="date" id="data_nascimento" name="data_nascimento" required>
+                     </div>
+                    <div class="form-group">
+                        <label for="idade">Idade:</label>
+                        <input type="number" id="idade" name="idade" placeholder="Preenchimento automático" min="0" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="peso">Peso (kg):</label>
+                        <input type="number" id="peso" name="peso" placeholder="Digite seu peso" min="0" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="altura">Altura (cm):</label>
+                        <input type="number" id="altura" name="altura" placeholder="Digite sua altura" min="0" required>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="cpf">CPF:</label>
+                        <input type="text" id="cpf" name="cpf" maxlength="14" placeholder="000.000.000-00" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="profissao">Profissão:</label>
+                        <input type="text" id="profissao" name="profissao" required>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="endereco">Endereço:</label>
+                    <input type="text" id="endereco" name="endereco" required>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="telefone">Telefone:</label>
+                        <input type="tel" id="telefone" name="telefone" placeholder="(XX) XXXXX-XXXX" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="email">E-mail:</label>
+                        <input type="email" id="email" name="email" required>
+                    </div>
+                </div>
+            </section>
+
+
+             <section class="form-section">
+                <h2>1. Queixa Principal</h2>
+                <div class="form-group">
+                    <label for="evento_queixas">Qual á sua principal queixa?</label>
+                    <input type="text" id="queixas" name="evento_queixas" placeholder="Descreva aqui sua principal queixa (queda, oleosidade, coceira...)!" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="evento_afetada">Dentro dessa queixa, ela afeta outras áreas do seu corpo?</label>
+                    <input type="text" id="afetada" name="area_afetada" placeholder="Descreva aqui sim ou não, se sim, justifique e diga há quanto tempo!" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="evento_marcante">Houve um evento marcante que antecedeu essa queixa?</label>
+                    <input type="text" id="marcante" name="evento_marcante" placeholder="Descreva aqui com o maximo de detalhe possivel!" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="evento_familia">Existe caso da mesma queixa na familia?</label>
+                    <input type="text" id="familia" name="familia_parentesco" placeholder="Descreva aqui sim ou não, se sim, qual o grau de parentesco!" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Tiveram períodos que a queixa cessou e depois voltou?</label>
+                    <div class="radio-group">
+                        <label><input type="radio" name="queixa_cessou" value="Sim">Sim</label>
+                        <label><input type="radio" name="queixa_cessou" value="Não">Não</label>
+                        <label><input type="radio" name="queixa_cessou" value="Não_Notou">Não Notou</label>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>O problema está?</label>
+                    <div class="radio-group">
+                        <label><input type="radio" name="queixa_esta" value="Aumentando">Aumentando</label>
+                        <label><input type="radio" name="queixa_esta" value="Estavel">Estável</label>
+                        <label><input type="radio" name="queixa_esta" value="Diminuindo">Diminuindo</label>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>Com relação ao cabelo, ele ficou?</label>
+                    <div class="checkbox-group">
+                        <label><input type="checkbox" name="cabelo_queixa[]" value="Fino">Fino</label>
+                        <label><input type="checkbox" name="cabelo_queixa[]" value="Crespo">Crespo</label>
+                        <label><input type="checkbox" name="cabelo_queixa[]" value="Quebradiço">Quebradisço</label>
+                        <label><input type="checkbox" name="cabelo_queixa[]" value="Seco">Seco</label>
+                        <label><input type="checkbox" name="cabelo_queixa[]" value="Nao_Cresce">Não Cresce</label>
+                        <label><input type="checkbox" name="cabelo_queixa[]" value="Queda">Queda</label>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="evento_produtos">Quais marcas de produtos você usa para cuidar dos seus cabelos?</label>
+                    <input type="text" id="Produtos" name="usa_produtos" placeholder="Descreva aqui!" required>
+                </div>
+
+             </section>
+
+            <section class="form-section">
+                <h2>2. Histórico de Saúde Geral</h2>
+
+                <div class="form-group">
+                    <label>Você possui alguma disfunção de saúde?</label>
+                    <div class="checkbox-group">
+                        <label><input type="checkbox" name="doenca_cronica[]" value="Diabetes"> Diabetes</label>
+                        <label><input type="checkbox" name="doenca_cronica[]" value="Pressao_Alta">Pressão Alta</label>
+                        <label><input type="checkbox" name="doenca_cronica[]" value="Pressao_Baixa">Pressão Baixa</label>
+                        <label><input type="checkbox" name="doenca_cronica[]" value="Hipotireodismo">Hipotireodismo</label>
+                        <label><input type="checkbox" name="doenca_cronica[]" value="Hipertireoidismo">Hipertireoidismo</label>
+                        <label><input type="checkbox" name="doenca_cronica[]" value="Marca_Passo">Marca Passo</label>
+                        <label><input type="checkbox" name="doenca_cronica[]" value="Cardiaco">Cardiaco</label>
+                        <label><input type="checkbox" name="doenca_cronica[]" value="Arritmia">Arritmia</label>
+                        <label><input type="checkbox" name="doenca_cronica[]" value="Dislipidemia">Dislipidemia</label>
+                        <label><input type="checkbox" name="doenca_cronica[]" value="Doença Autoimune"> Doença autoimune</label>
+                        <label><input type="checkbox" name="doenca_cronica[]" value="Lúpus"> Lúpus</label>
+                        <label><input type="checkbox" name="doenca_cronica[]" value="Anemia"> Anemias Crônicas</label>
+                        <label><input type="checkbox" name="doenca_cronica[]" value="Doenças Renais"> Doenças Renais</label>
+                        <label><input type="checkbox" name="doenca_cronica[]" value="Doenças Hepática"> Doenças Hepáticas</label>
+                        <label><input type="checkbox" name="doenca_cronica[]" value="Herpes"> Herpes</label>
+                        <label><input type="checkbox" name="doenca_cronica[]" value="SOP"> Síndrome dos Ovários Policísticos</label>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="evento_medicamento">Você toma alguma medicação regularmente?</label>
+                    <input type="text" id="evento_medicamento" name="evento_medicamento" placeholder="Descreva aqui todos os medicamentos que tomou no ultimo ano" required>
+                </div>
+
+                <div class="form-group">
+                    <label>O Funcionamento do seu intestino é?</label>
+                    <div class="radio-group">
+                        <label><input type="radio" name="intestino" value="Regular">Regular</label>
+                        <label><input type="radio" name="intestino" value="Constipado">Constipado</label>
+                        <label><input type="radio" name="intestino" value="Excessivo">Excessivo</label>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>Você tem algum tipo de alergia?</label>
+                    <div class="checkbox-group">
+                        <label><input type="checkbox" name="alergia[]" value="Medicamentos"> Medicamentos</label>
+                        <label><input type="checkbox" name="alergia[]" value="Cosméticos"> Cosméticos</label>
+                        <label><input type="checkbox" name="alergia[]" value="Alimentos"> Alimentos</label>
+                        <label><input type="checkbox" name="alergia[]" value="Químicas capilares"> Químicas capilares</label>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="evento_neurologico">Você tem doença neurológica?</label>
+                    <input type="text" id="neurologico" name="doença_neurologica" placeholder="Descreva aqui sim ou não, se sim, diga qual?" required>
+                </div>
+  
+                <div class="form-group">
+                    <label for="evento_psiquico">Você faz tratamento de cunho psíquico?</label>
+                    <input type="text" id="psiquico" name="doença_psiquico" placeholder="Descreva aqui sim ou não, se sim, diga qual?" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="evento_tumores">Você tem histórico de tumores ou nódulos?</label>
+                    <input type="text" id="tumores" name="doença_tumores" placeholder="Descreva aqui sim ou não, se sim, diga qual?" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Faz uso de algum métado contraceptivo?</label>
+                    <div class="radio-group">
+                        <label><input type="radio" name="Contraceptico" value="Não"> Não</label>
+                        <label><input type="radio" name="Contraceptico" value="Diu_Cobre"> Diu Cobre</label>
+                        <label><input type="radio" name="Contraceptico" value="Diu_Hormônio"> Diu Hormônio</label>
+                        <label><input type="radio" name="Contraceptico" value="Pílulas"> Pílulas</label>
+                        <label><input type="radio" name="Contraceptico" value="Laqueadura"> Laqueadura</label>
+                        <label><input type="radio" name="Contraceptico" value="Vasectomia"> Vasectomia</label>
+                        <label><input type="radio" name="Contraceptico" value="Hormônio"> Hormônio (adesivo, anel ou injetável)</label>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="evento_remedio">Faz uso de medicamento contínuo?</label>
+                    <input type="text" id="remedio" name="medicamento_continuo" placeholder="Descreva aqui sim ou não, se sim, diga qual e há quanto tempo!" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="evento_cirurgia">Fez cirurgia recente?</label>
+                    <input type="text" id="cirurgia" name="cirurgia_recente" placeholder="Descreva aqui sim ou não, se sim, diga qual e há quanto tempo!" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="evento_gestante">É gestante?</label>
+                    <input type="text" id="gestante" name="evento_gestante" placeholder="Descreva aqui sim ou não, se sim, diga há quanto tempo!" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="evento_lactante">É lactante?</label>
+                    <input type="text" id="lactante" name="evento_lactante" placeholder="Descreva aqui sim ou não, se sim, diga há quanto tempo!" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Seu ciclo menstrual é?</label>
+                    <div class="radio-group">
+                        <label><input type="radio" name="menstrual" value="Não"> Não Menstruo</label>
+                        <label><input type="radio" name="menstrual" value="Regular"> Regular</label>
+                        <label><input type="radio" name="menstrual" value="Irregular"> Irregular</label>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>Seu fluxo menstrual é?</label>
+                    <div class="radio-group">
+                        <label><input type="radio" name="fluxo" value="Intenso"> Intenso</label>
+                        <label><input type="radio" name="fluxo" value="Moderado"> Moderado</label>
+                        <label><input type="radio" name="fluxo" value="Baixo"> Baixo</label>
+                        <label><input type="radio" name="fluxo" value="menopausa"> Menopausa</label>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>Você tem problemas circulatórios?</label>
+                    <div class="checkbox-group">
+                        <label><input type="checkbox" name="problemas_circulatorios[]" value="Varizes"> Varizes</label>
+                        <label><input type="checkbox" name="problemas_circulatorios[]" value="Trombose"> Trombose</label>
+                        <label><input type="checkbox" name="problemas_circulatorios[]" value="Embolia"> Embolia</label>
+                        <label><input type="checkbox" name="problemas_circulatorios[]" value="Hemorragia"> Hemorragia</label>
+                        <label><input type="checkbox" name="problemas_circulatorios[]" value="Inchaços frequentes"> Inchaços frequentes</label>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>Você fuma?</label>
+                    <div class="radio-group">
+                        <label><input type="radio" name="fuma" value="Sim"> Sim</label>
+                        <label><input type="radio" name="fuma" value="Não"> Não</label>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>Você consome bebidas alcoólicas?</label>
+                    <div class="radio-group">
+                        <label><input type="radio" name="alcool" value="Nao_Cresce"> Não</label>
+                        <label><input type="radio" name="alcool" value="Diariamente"> Diariamente</label>
+                        <label><input type="radio" name="alcool" value="Socialmente"> Socialmente</label>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="evento_atividades">Você pratica atividades físicas?</label>
+                    <input type="text" id="atividades" name="atividades_fisicas" placeholder="Descreva aqui sim ou não, se sim, diga qual e há quanto tempo!" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Em média, quanto(s) litro(s) de água você toma por dia?</label>
+                    <div class="radio-group">
+                        <label><input type="radio" name="agua_suficiente" value="0.5_litro"> 0,5 Litro</label>
+                        <label><input type="radio" name="agua_suficiente" value="1.0_litro"> 1,0 Litro</label>
+                        <label><input type="radio" name="agua_suficiente" value="1.5_litro"> 1,5 Litro</label>
+                        <label><input type="radio" name="agua_suficiente" value="2.0_litro"> 2,0 Litros</label>
+                        <label><input type="radio" name="agua_suficiente" value="2.5_litro"> 2,5 Litros</label>
+                        <label><input type="radio" name="agua_suficiente" value="3.0_litro"> Acima de 3,0 Litros</label>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>Você se considera uma pessoa?</label>
+                    <div class="radio-group">
+                        <label><input type="radio" name="tipo_pessoa" value="Calma"> Calma</label>
+                        <label><input type="radio" name="tipo_pessoa" value="Estressada"> Estressada</label>
+                        <label><input type="radio" name="tipo_pessoa" value="Ansiosa"> Ansiosa</label>
+                        <label><input type="radio" name="tipo_pessoa" value="Depressiva"> Depressiva</label>
+                        <label><input type="radio" name="tipo_pessoa" value="Compulsiva"> Compulsiva</label>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>Possui algum problema relacionado ao sono?</label>
+                    <div class="radio-group">
+                         <label><input type="radio" name="evento_sono" value="Sim"> Sim</label>
+                        <label><input type="radio" name="evento_sono" value="Não"> Não</label>
+                    </div>
+                </div>
+           
+                <div class="form-group">
+                    <label for="evento_sono">Quantas horas você dorme por dia?</label>
+                    <input type="text" id="sono" name="hora_sono" placeholder="Descreva aqui (ex. 6 horas)!" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Você acorda se sentindo cansado(a)?</label>
+                    <div class="radio-group">
+                         <label><input type="radio" name="sono_qualidade" value="Sim"> Sim</label>
+                        <label><input type="radio" name="sono_qualidade" value="Não"> Não</label>
+                    </div>
+                </div>
+
+                 <div class="form-group">
+                    <label>Em sua alimentação, você ingere:</label>
+                    <div class="checkbox-group">
+                        <label><input type="checkbox" name="alimentacao[]" value="Carnes Vermelhas"> Carnes Vermelhas</label>
+                        <label><input type="checkbox" name="alimentacao[]" value="Vegetais"> Vegetais</label>
+                        <label><input type="checkbox" name="alimentacao[]" value="Frutas"> Frutas</label>
+                        <label><input type="checkbox" name="alimentacao[]" value="Saladas"> Saladas</label>
+                        <label><input type="checkbox" name="alimentacao[]" value="Leite"> Leite</label>
+                        <label><input type="checkbox" name="alimentacao[]" value="Ovos"> Ovos</label>
+                        <label><input type="checkbox" name="alimentacao[]" value="Peixes"> Peixes</label>
+                        <label><input type="checkbox" name="alimentacao[]" value="Frutos do Mar"> Frutos do Mar</label>
+                        <label><input type="checkbox" name="alimentacao[]" value="Embutidos"> Embutidos</label>
+                        <label><input type="checkbox" name="alimentacao[]" value="Gordurosos"> Alimentos Gordurosos</label>
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="evento_alimentos">No geral, em sua alimentação, o que você costuma comer?</label>
+                    <label for="alimento_cafe">No café da manhâ:</label>
+                    <input type="text" id="cafe" name="alimentos_cafe" placeholder="Descreva aqui os principais alimentos que você costuma comer!" required>
+                    <label for="alimento_almoco">No almoço:</label>
+                    <input type="text" id="almoco" name="alimentos_almoco" placeholder="Descreva aqui os principais alimentos que você costuma comer!" required>
+                    <label for="alimento_jantar">No jantar:</label>
+                    <input type="text" id="jantar" name="alimentos_jantar" placeholder="Descreva aqui os principais alimentos que você costuma comer!" required>
+                    <label for="alimento_lanches">Lanches ao londo do dia:</label>
+                    <input type="text" id="lanches" name="alimentos_lanches" placeholder="Descreva aqui os principais alimentos que você costuma comer!" required>
+                </div>
+            
+                <h1>OBS: Trazer exames laboratoriais recentes, caso tenha!</h1>
+            </section>
+
+            <section class="form-section">
+                <h2>3. Termo de Consentimento</h2>
+                <p>Declaro que todas as informações fornecidas nesta ficha são verdadeiras e completas. Fui devidamente informada(o) sobre a importância de fornecer dados precisos para a realização dos procedimentos de terapia capilar. Compreendo que a omissão de informações pode comprometer a segurança e os resultados do tratamento.</p>
+                <p>Autorizo o <strong>Espaço André Rincke</strong> a realizar os procedimentos acordados, após a avaliação de minha ficha de anamnese.</p>
+
+                <div class="form-group">
+                    <input type="checkbox" id="termo_consentimento" name="termo_consentimento" value="Li e concordo" required>
+                    <label for="termo_consentimento">Li e concordo com o Termo de Consentimento acima.</label>
+                </div>
+
+                <div class="form-group">
+                    <label for="data_preenchimento">Data:</label>
+                    <input type="date" id="data_preenchimento" name="data_preenchimento" required>
+                </div>
+                <div class="form-group">
+                    <label for="assinatura_cliente">Assinatura da Cliente:</label>
+                    <input type="text" id="assinatura_cliente" name="assinatura_cliente" placeholder="Nome Completo" required>
+                    <small>Ao digitar seu nome completo aqui, você concorda que esta é sua assinatura eletrônica.</small>
+                </div>
+            </section>
+
+            <button type="submit" class="btn-submit">Enviar Ficha</button>
+        </form>
+    </div>
+
+    <script>
+        // Preenchimento automático da idade
+        document.getElementById('data_nascimento').addEventListener('change', function () {
+            const nascimento = new Date(this.value);
+            const hoje = new Date();
+            let idade = hoje.getFullYear() - nascimento.getFullYear();
+            const m = hoje.getMonth() - nascimento.getMonth();
+            if (m < 0 || (m === 0 && hoje.getDate() < nascimento.getDate())) {
+                idade--;
+            }
+            document.getElementById('idade').value = idade;
+        });
+    </script>
+
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>

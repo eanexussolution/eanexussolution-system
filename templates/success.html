@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ficha Enviada com Sucesso!</title>
+    <!-- Inclui o mesmo CSS para manter a consistência visual -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <!-- Inclui Font Awesome para ícones (necessário para os ícones de contato) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <div class="success-message">
+            <div class="icon">&#10003;</div> <!-- Ícone de checkmark -->
+            <h2>Obrigado(a)!</h2>
+            <p>Sua ficha de anamnese foi enviada com sucesso.</p>
+            <p>Agradecemos por preencher suas informações. Entraremos em contato em breve!</p>
+            <p>Você pode fechar esta janela ou aba do navegador.</p>
+            <button class="close-button" onclick="window.close()">Fechar</button>
+        </div>
+        <div class="contact-info">
+            <div class="contact-item">
+                <span class="icon"><i class="fas fa-map-marker-alt"></i></span>
+                <a href="https://www.google.com/maps/search/?api=1&query=Rua+Márcio+Ribeiro+De+Melo,+Nr+5,+Campinas,+SP,+Brazil,+13057-123" target="_blank" rel="noopener noreferrer">Veja no mapa</a>
+            </div>
+            <div class="contact-item">
+                <span class="icon"><i class="fas fa-phone"></i></span>
+                <a href="tel:+5519991765252">(19) 99176-5252</a>
+            </div>
+            <div class="contact-item">
+                <span class="icon"><i class="fas fa-envelope"></i></span>
+                <a href="mailto:afrincke@gmail.com">afrincke@gmail.com</a>
+            </div>
+            <div class="contact-item">
+                <span class="icon"><i class="fab fa-whatsapp"></i></span>
+                <a href="https://wa.me/5519991765252" target="_blank" rel="noopener noreferrer">Fale com o terapeuta</a>
+            </div>
+            <div class="contact-item">
+                <span class="icon"><i class="fas fa-globe"></i></span>
+                <a href="http://www.salao99.com.br/18543/e56d8f813dcf" target="_blank" rel="noopener noreferrer">Agende um horário</a>
+            </div>
+            <div class="contact-item">
+                <span class="icon"><i class="fab fa-instagram"></i></span>
+                <a href="https://www.instagram.com/espacoandrerincke/" target="_blank" rel="noopener noreferrer">Acesse nosso Instagram!</a>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,673 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ficha de Análise do Terapeuta</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css"> 
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <img src="{{ url_for('static', filename='images/logo.jpg') }}" alt="Logo Espaço André Rincke" class="header-logo">
+            <h1>Ficha de Análise do Terapeuta</h1>
+            <p>Selecione um cliente para dar continuidade à ficha e realizar o diagnóstico da análise.</p>
+        </header>
+
+        <!-- Menu de navegação -->
+        <nav>
+            <a href="{{ url_for('ficha_cliente') }}">Preencher Ficha do Cliente</a> |
+            <a href="{{ url_for('listar_clientes') }}">Acessar Fichas dos Clientes (Terapeuta)</a>
+        </nav>
+
+        <!-- Menu de seleção de cliente -->
+        <form method="get" action="{{ url_for('terapeuta') }}">
+            <label for="cliente_id"><strong>Selecione o cliente:</strong></label>
+            <select name="cliente_id" id="cliente_id" required>
+                <option value="" disabled selected>Escolha um cliente</option>
+                {% for cliente in clientes %}
+                    <option value="{{ cliente.id }}">{{ cliente.nome_completo }} - {{ cliente.email }}</option>
+                {% endfor %}
+            </select>
+            <button type="submit">Carregar Ficha</button>
+        </form>
+
+        {% if cliente %}
+        <form action="{{ url_for('terapeuta', cliente_id=cliente.id) }}" method="POST" enctype="multipart/form-data">
+          
+            <!-- Dados do cliente (readonly) -->
+            <section class="form-section">
+
+                <h2>1. Dados do Cliente</h2>
+                <div class="form-row">
+                    <div class="form-group" style="flex:2;">
+                        <label>Nome Completo:</label>
+                        <input type="text" value="{{ cliente.nome_completo }}" readonly>
+                    </div>
+                    <div class="form-group" style="flex:1;">
+                        <label>Sexo:</label>
+                        <input type="text" value="{{ cliente.sexo }}" readonly>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Data de Nascimento:</label>
+                        <input type="text" value="{{ cliente.data_nascimento }}" readonly>
+                    </div>
+                    <div class="form-group">
+                        <label>Idade:</label>
+                        <input type="text" value="{{ cliente.idade }}" readonly>
+                    </div>
+                    <div class="form-group">
+                        <label>Peso (kg):</label>
+                        <input type="text" value="{{ cliente.peso }}" readonly>
+                    </div>
+                    <div class="form-group">
+                        <label>Altura (cm):</label>
+                        <input type="text" value="{{ cliente.altura }}" readonly>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>CPF:</label>
+                        <input type="text" value="{{ cliente.cpf }}" readonly>
+                    </div>
+                    <div class="form-group">
+                        <label>Profissão:</label>
+                        <input type="text" value="{{ cliente.profissao }}" readonly>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>Endereço:</label>
+                    <input type="text" value="{{ cliente.endereco }}" readonly>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Telefone:</label>
+                        <input type="text" value="{{ cliente.telefone }}" readonly>
+                    </div>
+                    <div class="form-group">
+                        <label>E-mail:</label>
+                        <input type="text" value="{{ cliente.email }}" readonly>
+                    </div>
+                </div>
+                
+            </section>
+
+            <section class="form-section">
+                <h2>1. Queixa Principal</h2>
+                <div class="form-group">
+                    <label for="evento_queixas">Qual á sua principal queixa?</label>
+                    <input type="text" id="evento_queixas" name="evento_queixas" value="{{ cliente.evento_queixas }}" spellcheck="true">
+                </div>
+
+                <div class="form-group">
+                    <label for="evento_afetadat">Dentro dessa queixa, ela afeta outras áreas do seu corpo?</label>
+                    <input type="text" id="evento_afetadat" name="area_afetadat" value="{{ cliente.area_afetada }}">
+                </div>
+
+                <div class="form-group">
+                    <label for="evento_marcantet">Houve um evento marcante que antecedeu essa queixa?</label>
+                    <input type="text" id="evento_marcantet" name="evento_marcantet" value="{{ cliente.evento_marcante }}">
+                </div>
+
+                <div class="form-group">
+                    <label for="evento_familiat">Existe caso da mesma queixa na família?</label>
+                    <input type="text" id="evento_familiat" name="familia_parentescot" value="{{ cliente.familia_parentesco }}">
+                </div>
+
+                <div class="form-group">
+                    <label for="queixa_cessout">Tiveram períodos que a queixa cessou e depois voltou?</label>
+                    <input type="text" id="queixa_cessout" name="queixa_cessout" value="{{ cliente.queixa_cessou }}">
+                </div>
+
+                <div class="form-group">
+                    <label for="queixa_estat">O problema está?</label>
+                    <input type="text" id="queixa_estat" name="queixa_estat" value="{{ cliente.queixa_esta }}">
+                </div>
+
+                <div class="form-group">
+                    <label for="cabelo_queixat">Com relação ao cabelo, ele ficou?</label>
+                    <input type="text" id="cabelo_queixat" name="cabelo_queixat" value="{{ cliente.cabelo_queixa }}">
+                </div>
+
+                <div class="form-group">
+                    <label for="evento_produtost">Quais marcas de produtos você usa para cuidar dos seus cabelos?</label>
+                    <input type="text" id="evento_produtost" name="usa_produtost" value="{{ cliente.usa_produtos }}">
+                </div>
+
+            </section>
+
+            <section class="form-section">
+                <h2>2. Histórico de Saúde Geral</h2>
+
+                <div class="form-group">
+                    <label for="doenca_cronicat">Você possui alguma disfunção de saúde?</label>
+                    <input type="text" id="doenca_cronicat" name="doenca_cronicat" value="{{ cliente.doenca_cronica }}">
+                </div>
+
+                <div class="form-group">
+                    <label for="evento_medicamentot">Você toma alguma medicação regularmente?</label>
+                    <input type="text" id="evento_medicamentot" name="evento_medicamentot" value="{{ cliente.evento_medicamento }}">
+                </div>
+
+                <div class="form-group">
+                    <label for="intestinot">O Funcionamento do seu intestino é?</label>
+                    <input type="text" id="intestinot" name="intestinot" value="{{ cliente.intestino }}">
+                </div>
+
+                <div class="form-group">
+                    <label for="alergiat">Você tem algum tipo de alergia?</label>
+                    <input type="text" id="alergiat" name="alergiat" value="{{ cliente.alergia }}">
+                </div>
+
+                <div class="form-group">
+                    <label for="evento_neurologicot">Você tem doença neurológica?</label>
+                    <input type="text" id="evento_neurologicot" name="doenca_neurologicat" value="{{ cliente.doença_neurologica }}">
+                </div>
+
+                <div class="form-group">
+                    <label for="evento_psiquicot">Você faz tratamento de cunho psíquico?</label>
+                    <input type="text" id="evento_psiquicot" name="doenca_psiquicot" value="{{ cliente.doença_psiquico }}">
+                </div>
+
+                <div class="form-group">
+                    <label for="evento_tumorest">Você tem histórico de tumores ou nódulos?</label>
+                    <input type="text" id="evento_tumorest" name="doenca_tumorest" value="{{ cliente.doença_tumores }}">
+                </div>
+
+                <div class="form-group">
+                    <label for="contracepticot">Faz uso de algum método contraceptivo?</label>
+                    <input type="text" id="contracepticot" name="contracepticot" value="{{ cliente.Contraceptico }}">
+                </div>
+
+                <div class="form-group">
+                    <label for="evento_remediot">Faz uso de medicamento contínuo?</label>
+                    <input type="text" id="evento_remediot" name="medicamento_continuot" value="{{ cliente.medicamento_continuo }}">
+                </div>
+
+                <div class="form-group">
+                    <label for="evento_cirurgiat">Fez cirurgia recente?</label>
+                    <input type="text" id="evento_cirurgiat" name="cirurgia_recentet" value="{{ cliente.cirurgia_recente }}">
+                </div>
+
+                <div class="form-group">
+                    <label for="evento_gestantet">É gestante?</label>
+                    <input type="text" id="evento_gestantet" name="evento_gestantet" value="{{ cliente.evento_gestante }}">
+                </div>
+
+                <div class="form-group">
+                    <label for="evento_lactantet">É lactante?</label>
+                    <input type="text" id="evento_lactantet" name="evento_lactantet" value="{{ cliente.evento_lactante }}">
+                </div>
+
+                <div class="form-group">
+                    <label for="menstrualt">Seu ciclo menstrual é?</label>
+                    <input type="text" id="menstrualt" name="menstrualt" value="{{ cliente.menstrual }}">
+                </div>
+
+                <div class="form-group">
+                    <label for="fluxot">Seu fluxo menstrual é?</label>
+                    <input type="text" id="fluxot" name="fluxot" value="{{ cliente.fluxo }}">
+                </div>
+
+                <div class="form-group">
+                    <label for="problemas_circulatoriost">Você tem problemas circulatórios?</label>
+                    <input type="text" id="problemas_circulatoriost" name="problemas_circulatoriost" value="{{ cliente.problemas_circulatorios }}">
+                </div>
+
+                <div class="form-group">
+                    <label for="fumat">Você fuma?</label>
+                    <input type="text" id="fumat" name="fumat" value="{{ cliente.fuma }}">
+                </div>
+
+                <div class="form-group">
+                    <label for="alcoolt">Você consome bebidas alcoólicas?</label>
+                    <input type="text" id="alcoolt" name="alcoolt" value="{{ cliente.alcool }}">
+                </div>
+
+                <div class="form-group">
+                    <label for="evento_atividadest">Você pratica atividades físicas?</label>
+                    <input type="text" id="evento_atividadest" name="atividades_fisicast" value="{{ cliente.atividades_fisicas }}">
+                </div>
+
+                <div class="form-group">
+                    <label for="agua_suficientet">Em média, quanto(s) litro(s) de água você toma por dia?</label>
+                    <input type="text" id="agua_suficientet" name="agua_suficientet" value="{{ cliente.agua_suficiente }}">
+                </div>
+
+                <div class="form-group">
+                    <label for="tipo_pessoat">Você se considera uma pessoa?</label>
+                    <input type="text" id="tipo_pessoat" name="tipo_pessoat" value="{{ cliente.tipo_pessoa }}">
+                </div>
+
+                <div class="form-group">
+                    <label for="evento_sonot">Possui algum problema relacionado ao sono?</label>
+                    <input type="text" id="evento_sonot" name="evento_sonot" value="{{ cliente.evento_sono }}">
+                </div>
+
+                <div class="form-group">
+                    <label for="hora_sonot">Quantas horas você dorme por dia?</label>
+                    <input type="text" id="hora_sonot" name="hora_sonot" value="{{ cliente.hora_sono }}">
+                </div>
+
+                <div class="form-group">
+                    <label for="sono_qualidadet">Você acorda se sentindo cansado(a)?</label>
+                    <input type="text" id="sono_qualidadet" name="sono_qualidadet" value="{{ cliente.sono_qualidade }}">
+                </div>
+
+                <div class="form-group">
+                    <label for="alimentacaot">Em sua alimentação, você ingere:</label>
+                    <input type="text" id="alimentacaot" name="alimentacaot" value="{{ cliente.alimentacao }}">
+                </div>
+
+                <div class="form-group">
+                    <label for="alimentos_cafet">No café da manhã:</label>
+                    <input type="text" id="alimentos_cafet" name="alimentos_cafet" value="{{ cliente.alimentos_cafe }}">
+
+                    <label for="alimentos_almocot">No almoço:</label>
+                    <input type="text" id="alimentos_almocot" name="alimentos_almocot" value="{{ cliente.alimentos_almoco }}">
+
+                    <label for="alimentos_jantart">No jantar:</label>
+                    <input type="text" id="alimentos_jantart" name="alimentos_jantart" value="{{ cliente.alimentos_jantar }}">
+
+                    <label for="alimentos_lanchest">Lanches ao longo do dia:</label>
+                    <input type="text" id="alimentos_lanchest" name="alimentos_lanchest" value="{{ cliente.alimentos_lanches }}">
+                </div>
+            </section>
+
+            <!-- Analise do terapeuta -->
+                <section class="form-section">
+                <h2>3. Epderme</h2>
+                <div class="form-group">
+                    <label>Vasos sanguíneos:</label>
+                    <div class="radio-group">
+                        <label><input type="radio" name="vasos_sanguineos" value="Presença de vasos dilatados"> Presença de vasos dilatados</label>
+                        <label><input type="radio" name="vasos_sanguineos" value="Pontos hemorrágicos"> Pontos hemorrágicos</label>
+                        <label><input type="radio" name="vasos_sanguineos" value="Pontilhados"> Pontilhados</label>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>Coloração:</label>
+                    <div class="radio-group">
+                        <label><input type="radio" name="coloracao" value="Normal"> Normal</label>
+                        <label><input type="radio" name="coloracao" value="Avermelhada"> Avermellhada</label>
+                        <label><input type="radio" name="coloracao" value="Pálida"> Pálida</label>
+                        <label><input type="radio" name="coloracao" value="Amarelada"> Amarelada</label>
+                        <label><input type="radio" name="coloracao" value="Arroxeada"> Arroxeada</label>
+                        <label><input type="radio" name="coloracao" value="Favo de mel"> Favo de mel</label>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>Sintomas e características observadas:</label>
+                    <div class="checkbox-group">
+                        <label><input type="checkbox" name="sintomas[]" value="Coceira"> Coceira</label>
+                        <label><input type="checkbox" name="sintomas[]" value="Dor"> Dor</label>
+                        <label><input type="checkbox" name="sintomas[]" value="Ardência"> Ardência</label>
+                        <label><input type="checkbox" name="sintomas[]" value="Falta de sensibilidade"> Falta de sensibilidade</label>
+                        <label><input type="checkbox" name="sintomas[]" value="Sensibilidade exacerbada"> Sensibilidade exacerbada</label>
+                        <label><input type="checkbox" name="sintomas[]" value="Falhas"> Falhas</label>
+                        <label><input type="checkbox" name="sintomas[]" value="Entradas"> Entradas</label>
+                        <label><input type="checkbox" name="sintomas[]" value="Retrações/Linha de implante"> Retrações/Linha de implante</label>
+                        <label><input type="checkbox" name="sintomas[]" value="Crostas"> Crostas</label>
+                        <label><input type="checkbox" name="sintomas[]" value="Pústulas"> Pústulas</label>
+                        <label><input type="checkbox" name="sintomas[]" value="Cicatrizes"> Cicatrizes</label>
+                        <label><input type="checkbox" name="sintomas[]" value="Áreas sem poros"> Áreas sem poros</label>
+                        <label><input type="checkbox" name="sintomas[]" value="Outros"> Outros</label>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>Escamas/descamação:</label>
+                    <div class="radio-group">
+                        <label><input type="radio" name="escamas_descamacao" value="Ausente"> Ausente</label>
+                        <label><input type="radio" name="escamas_descamacao" value="Normal"> Normal</label>
+                        <label><input type="radio" name="escamas_descamacao" value="Branca"> Branca</label>
+                        <label><input type="radio" name="escamas_descamacao" value="Amarela"> Amarela</label>
+                        <label><input type="radio" name="escamas_descamacao" value="Prata"> Prata</label>
+                        <label><input type="radio" name="escamas_descamacao" value="Seca"> Seca</label>
+                        <label><input type="radio" name="escamas_descamacao" value="Oleosa"> Oleosa</label>
+                        <label><input type="radio" name="escamas_descamacao" value="Difusa"> Difusa</label>
+                        <label><input type="radio" name="escamas_descamacao" value="Localizada"> Localizada</label>
+                        <label><input type="radio" name="escamas_descamacao" value="Perifolicular"> Perifolicular</label>
+                        <label><input type="radio" name="escamas_descamacao" value="Interfolicular"> Interfolicular</label>
+                    </div>
+                </div>
+         
+                <div class="form-group">
+                    <label>Observações adicionais:</label>
+                    <div class="checkbox-group">
+                        <label><input type="checkbox" name="observacoes_adicionais[]" value="Brancura lisa"> Brancura lisa</label>
+                        <label><input type="checkbox" name="observacoes_adicionais[]" value="Ausência folicular"> Ausência folicular</label>
+                    </div>
+                </div>
+
+             </section>
+
+                <section class="form-section">
+                    <h2>4. Óstios</h2>
+                    <div class="form-group">
+                    <label>Cor</label>
+                    <div class="radio-group">
+                        <label><input type="radio" name="ostios" value="Normal"> Normal</label>
+                        <label><input type="radio" name="ostios" value="Preto"> Preto</label>
+                        <label><input type="radio" name="ostios" value="Branco"> Branco</label>
+                        <label><input type="radio" name="ostios" value="Amarelo"> Amarelo</label>
+                        <label><input type="radio" name="ostios" value="Vermelho"> Vermelho</label>
+                        <label><input type="radio" name="ostios" value="Cinza/Azul"> Cinza/azulado</label>
+                        <label><input type="radio" name="ostios" value="Rosa/Acinzentado"> Rosa/acinzentado</label>
+                        <label><input type="radio" name="ostios" value="Cor castanha"> Cor castanha</label>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>Média de fios por orifício folicular:</label>
+                    <div class="radio-group">
+                        <label><input type="radio" name="media_fios_orificio" value="1"> 1</label>
+                        <label><input type="radio" name="media_fios_orificio" value="2"> 2</label>
+                        <label><input type="radio" name="media_fios_orificio" value="3"> 3</label>
+                    </div>
+                </div>
+
+            </section>
+
+            <section class="form-section">
+                <h2>5. Hastes</h2>
+                <div class="form-group">
+                    <label>Achados na haste capilar:</label>
+                    <div class="checkbox-group">
+                        <label><input type="checkbox" name="haste_capilar[]" value="Triconodose"> Triconodose</label>
+                        <label><input type="checkbox" name="haste_capilar[]" value="Tricorrexinodosa"> Tricorrexinodosa</label>
+                        <label><input type="checkbox" name="haste_capilar[]" value="Tricoptilose"> Tricoptilose</label>
+                        <label><input type="checkbox" name="haste_capilar[]" value="Monilethrix"> Monilethrix</label>
+                        <label><input type="checkbox" name="haste_capilar[]" value="Pili Torti"> Pili torti</label>
+                        <label><input type="checkbox" name="haste_capilar[]" value="Pili Annulati"> Pili annulati</label>
+                        <label><input type="checkbox" name="haste_capilar[]" value="Tricorrexe Nodosa"> Tricorrexe nodosa</label>
+                        <label><input type="checkbox" name="haste_capilar[]" value="Tricorrexe Invaginata"> Tricorrexe invaginata</label>
+                        <label><input type="checkbox" name="haste_capilar[]" value="Rabo-de-Porco (Pigtail)"> Rabo-de-porco (pigtail)</label>
+                        <label><input type="checkbox" name="haste_capilar[]" value="Fio em Ponto de Exclamação"> Fio em ponto de exclamação</label>
+                        <label><input type="checkbox" name="haste_capilar[]" value="Fio em Saca-Rolha"> Fio em saca-rolha</label>
+                        <label><input type="checkbox" name="haste_capilar[]" value="Fio em Zigue-Zague"> Fio em zigue-zague</label>
+                        <label><input type="checkbox" name="haste_capilar[]" value="Fio Retorcido"> Fio retorcido</label>
+                        <label><input type="checkbox" name="haste_capilar[]" value="Fio em Formato de Chama (Flame Hair)"> Fio em formato de chama (flame hair)</label>
+                    </div>
+                </div>
+        
+                <div class="form-group">
+                    <label>Características observadas nos fios:</label>
+                    <div class="checkbox-group">
+                        <label><input type="checkbox" name="caracteristicas_fios[]" value="Macios"> Macios</label>
+                        <label><input type="checkbox" name="caracteristicas_fios[]" value="Ásperos"> Ásperos</label>
+                        <label><input type="checkbox" name="caracteristicas_fios[]" value="Brilhantes"> Brilhantes</label>
+                        <label><input type="checkbox" name="caracteristicas_fios[]" value="Opacos"> Opacos</label>
+                        <label><input type="checkbox" name="caracteristicas_fios[]" value="Quebradiços"> Quebradiços</label>
+                        <label><input type="checkbox" name="caracteristicas_fios[]" value="Rígidos"> Rígidos</label>
+                        <label><input type="checkbox" name="caracteristicas_fios[]" value="Crescimento desacelerados"> Crescimento desacelerados</label>
+                        <label><input type="checkbox" name="caracteristicas_fios[]" value="Caspas"> Caspas</label>
+                        <label><input type="checkbox" name="caracteristicas_fios[]" value="Fios miniaturizados"> Fios miniaturizados</label>
+                        <label><input type="checkbox" name="caracteristicas_fios[]" value="Fios homogêneas"> Fios homogêneas</label>
+                        <label><input type="checkbox" name="caracteristicas_fios[]" value="Fios heterogêneas"> Fios heterogêneas</label>
+                        <label><input type="checkbox" name="caracteristicas_fios[]" value="Fios novos"> Fios novos</label>
+                        <label><input type="checkbox" name="caracteristicas_fios[]" value="Fios vellus"> Fios vellus</label>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                        <label>Espessura dos fios:</label>
+                        <div class="radio-group">
+                            <label><input type="radio" name="espessura" value="Fino"> Fino</label>
+                            <label><input type="radio" name="espessura" value="Médio"> Médio</label>
+                            <label><input type="radio" name="espessura" value="Grosso"> Grosso</label>
+                        </div>
+                    </div>
+           
+                    <div class="form-group">
+                        <label>As pontas dos cabelos estão:</label>
+                        <div class="radio-group">
+                            <label><input type="radio" name="pontas_cabelos" value="Íntegras"> Íntegras</label>
+                            <label><input type="radio" name="pontas_cabelos" value="Quebradiças"> Quebradiças</label>
+                            <label><input type="radio" name="pontas_cabelos" value="Duplas"> Duplas</label>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Cor do cabelo:</label>
+                        <div class="radio-group">
+                            <label><input type="radio" name="cor_cabelo" value="Preto"> Preto</label>
+                            <label><input type="radio" name="cor_cabelo" value="Castanho"> Castanho</label>
+                            <label><input type="radio" name="cor_cabelo" value="Loiro"> Loiro</label>
+                            <label><input type="radio" name="cor_cabelo" value="Ruivo"> Ruivo</label>
+                            <label><input type="radio" name="cor_cabelo" value="Grisalho"> Grisalho</label>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Comprimento:</label>
+                        <div class="radio-group">
+                            <label><input type="radio" name="comprimento" value="Curto"> Curto</label>
+                            <label><input type="radio" name="comprimento" value="Médio"> Médio</label>
+                            <label><input type="radio" name="comprimento" value="Longo"> Longo</label>
+                            <label><input type="radio" name="comprimento" value="Super longo"> Super longo</label>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Forma:</label>
+                        <div class="radio-group">
+                            <label><input type="radio" name="forma" value="Liso"> Liso</label>
+                            <label><input type="radio" name="forma" value="Ondulado"> Ondulado</label>
+                            <label><input type="radio" name="forma" value="Crespo"> Crespo</label>
+                            <label><input type="radio" name="forma" value="Muito crespo"> Muito crespo</label>
+                            <label><input type="radio" name="forma" value="Afro"> Afro</label>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Densidade:</label>
+                        <div class="radio-group">
+                            <label><input type="radio" name="densidade" value="Pouca"> Pouca</label>
+                            <label><input type="radio" name="densidade" value="Media"> Média</label>
+                            <label><input type="radio" name="densidade" value="Muita"> Muita</label>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Porosidade:</label>
+                        <div class="radio-group">
+                            <label><input type="radio" name="porosidade" value="Pouco porosa"> Pouco porosa</label>
+                            <label><input type="radio" name="porosidade" value="Porosa"> Porosa</label>
+                            <label><input type="radio" name="porosidade" value="Muito porosa"> Muito porosa</label>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Elasticidade:</label>
+                        <div class="radio-group">
+                            <label><input type="radio" name="elasticidade" value="Boa"> Boa</label>
+                            <label><input type="radio" name="elasticidade" value="Media"> Média</label>
+                            <label><input type="radio" name="elasticidade" value="Ausente"> Ausente</label>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Tipo:</label>
+                        <div class="radio-group">
+                            <label><input type="radio" name="tipo" value="Oleoso em 24h"> Oleoso em 24h</label>
+                            <label><input type="radio" name="tipo" value="Oleoso em 48h ou mais"> Oleoso em 48h ou mais</label>
+                            <label><input type="radio" name="tipo" value="Seco"> Seco</label>
+                            <label><input type="radio" name="tipo" value="Misto"> Misto</label>
+                        </div>
+                    </div>
+
+            </section>
+
+    
+           <section class="form-section">
+                <h2>6. Hábitos</h2>
+
+                <div class="form-group">
+                <label>Uso de acessórios ou produtos no cabelo:</label>
+                <div class="checkbox-group">
+                    <label><input type="checkbox" name="acessorios_produtos[]" value="Secador"> Secador</label>
+                    <label><input type="checkbox" name="acessorios_produtos[]" value="Chapinha/Modelador de cachos"> Chapinha/Modelador de cachos</label>
+                    <label><input type="checkbox" name="acessorios_produtos[]" value="Boné/Chapéu"> Boné/Chapéu</label>
+                    <label><input type="checkbox" name="acessorios_produtos[]" value="Gel/Pomada"> Gel/Pomada</label>
+                    <label><input type="checkbox" name="acessorios_produtos[]" value="Aplique"> Aplique</label>
+                    <label><input type="checkbox" name="acessorios_produtos[]" value="Rabo de cavalo"> Rabo de cavalo</label>
+                    <label><input type="checkbox" name="acessorios_produtos[]" value="Tiara"> Tiara</label>
+                    <label><input type="checkbox" name="acessorios_produtos[]" value="Faixas"> Faixas</label>
+                    <label><input type="checkbox" name="acessorios_produtos[]" value="Tranças"> Tranças</label>
+                    <label><input type="checkbox" name="acessorios_produtos[]" value="Outros"> Outros</label>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label>Produtos usados no cabelo:</label>
+                <div class="checkbox-group">
+                    <label><input type="checkbox" name="produtos_usados[]" value="Protetor térmico/Leave-in"> Protetor térmico/Leave-in</label>
+                    <label><input type="checkbox" name="produtos_usados[]" value="Shampoo"> Shampoo</label>
+                    <label><input type="checkbox" name="produtos_usados[]" value="Condicionador"> Condicionador</label>
+                    <label><input type="checkbox" name="produtos_usados[]" value="Tônico"> Tônico</label>
+                    <label><input type="checkbox" name="produtos_usados[]" value="Creme sem enxágue"> Creme sem enxágue</label>
+                    <label><input type="checkbox" name="produtos_usados[]" value="Hidratação"> Hidratação</label>
+                    <label><input type="checkbox" name="produtos_usados[]" value="Nutrição"> Nutrição</label>
+                    <label><input type="checkbox" name="produtos_usados[]" value="Reconstrução"> Reconstrução</label>
+                    <label><input type="checkbox" name="produtos_usados[]" value="Outros"> Outros</label>
+                </div>
+            </div>
+
+            <div class="form-group">
+                    <label>Tipos de química/tratamentos químicos:</label>
+                    <div class="checkbox-group">
+                        <label><input type="checkbox" name="quimica_tratamentos[]" value="Progressiva ácida"> Progressiva ácida</label>
+                        <label><input type="checkbox" name="quimica_tratamentos[]" value="Progressiva formol"> Progressiva formol</label>
+                        <label><input type="checkbox" name="quimica_tratamentos[]" value="Base sódio"> Base sódio</label>
+                        <label><input type="checkbox" name="quimica_tratamentos[]" value="Base lítio"> Base lítio</label>
+                        <label><input type="checkbox" name="quimica_tratamentos[]" value="Base potássio"> Base potássio</label>
+                        <label><input type="checkbox" name="quimica_tratamentos[]" value="Base guanidina"> Base guanidina</label>
+                        <label><input type="checkbox" name="quimica_tratamentos[]" value="Base tioglicolato de amônia"> Base tioglicolato de amônia</label>
+                        <label><input type="checkbox" name="quimica_tratamentos[]" value="Botox"> Botox</label>
+                        <label><input type="checkbox" name="quimica_tratamentos[]" value="Selagem"> Selagem</label>
+                        <label><input type="checkbox" name="quimica_tratamentos[]" value="Coloração"> Coloração</label>
+                        <label><input type="checkbox" name="quimica_tratamentos[]" value="Tonalizante"> Tonalizante</label>
+                        <label><input type="checkbox" name="quimica_tratamentos[]" value="Descoloração"> Descoloração</label>
+                        <label><input type="checkbox" name="quimica_tratamentos[]" value="Outros"> Outros</label>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="frequencia_lavagem">Qual a frequência que lava os cabelos? <span class="text-sm text-gray-500">(Descreva)</span></label>
+                    <textarea id="frequencia_lavagem" name="frequencia_lavagem" rows="3" class="form-control mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:ring focus:ring-blue-200 focus:outline-none" placeholder="Ex: Todos os dias, 2x por semana, dias alternados..."></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label>Fez transplante capilar</label>
+                    <div class="radio-group">
+                        <label><input type="radio" name="transplante_capilar" value="Não"> Não</label>
+                        <label><input type="radio" name="transplante_capilar" value="Sim"> Sim</label>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>EXAME FÍSICO</label>
+                    <div class="mt-4">
+                        <label for="pull_test" class="block font-semibold">Pull Test (teste de tração):</label>
+                        <input type="text" id="pull_test" name="pull_test" placeholder="Descreva o resultado do teste" class="w-full mt-1 p-2 border border-gray-300 rounded">
+                    </div>
+                    <div class="mt-4">
+                        <label for="card_test" class="block font-semibold">Card Test (teste do cartão):</label>
+                        <input type="text" id="card_test" name="card_test" placeholder="Descreva o resultado do teste" class="w-full mt-1 p-2 border border-gray-300 rounded">
+                    </div>
+                    <div class="mt-4">
+                        <label for="tug_test" class="block font-semibold">Tug Test (teste de resistência):</label>
+                        <input type="text" id="tug_test" name="tug_test" placeholder="Descreva o resultado do teste" class="w-full mt-1 p-2 border border-gray-300 rounded">
+                    </div>
+                    <div class="mt-4">
+                        <label for="wash_test" class="block font-semibold">Wash Test (teste de lavagem):</label>
+                        <input type="text" id="wash_test" name="wash_test" placeholder="Descreva o resultado do teste" class="w-full mt-1 p-2 border border-gray-300 rounded">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="tratamento_via_oral">Faz uso de algum tratamento capilar via oral ou tópico?</label>
+                    <input type="text" id="tratamento_via_oral" name="tratamento_via_oral" placeholder="Descreva o produto e frequência de uso" class="w-full mt-1 p-2 border border-gray-300 rounded">
+                </div>
+
+                <div class="form-group">
+                    <label>Possui diagnóstico prévio?</label>
+                    <div class="radio-group">
+                        <label><input type="radio" name="diagnostico_previo" value="não"> Não</label><br>
+                        <label><input type="radio" name="diagnostico_previo" value="sim"> Sim</label><br>
+                    </div>
+                        <label><input type="text" id="diagnostico_previo" name="diagnostico_previo_qual" placeholder="Se sim, qual?" ></label>
+                </div>
+
+           </section>
+
+           <section class="form-section">
+                <h2>7. Avaliação do Terapeuta</h2>
+                <div class="form-group">
+                    <label for="diagnostico">Diagnóstico do Terapeuta:</label>
+                    <textarea id="diagnostico" name="diagnostico" rows="3" placeholder="Descreva o diagnóstico do terapeuta..." required></textarea>
+                </div>
+                <div class="form-group">
+                    <label for="observacoes_gerais">Observações Gerais:</label>
+                    <textarea id="observacoes_gerais" name="observacoes_gerais" rows="3" placeholder="Observações adicionais..."></textarea>
+                </div>
+                <div class="form-group">
+                    <label for="plano_tratamento">Plano de Tratamento:</label>
+                    <textarea id="plano_tratamento" name="plano_tratamento" rows="3" placeholder="Descreva o plano de tratamento proposto..." required></textarea>
+                </div>
+                <div class="form-group">
+                    <label for="produtos_indicados">Produtos Indicados:</label>
+                    <input type="text" id="produtos_indicados" name="produtos_indicados" placeholder="Liste os produtos recomendados">
+                </div>
+                <div class="form-group">
+                    <label for="retorno">Data sugerida para retorno:</label>
+                    <input type="date" id="retorno" name="retorno">
+                </div>
+            </section>
+
+            <!-- Upload de imagens -->
+           <section class="form-section">
+            <h2>8. Fotos do Diagnóstico</h2>
+            <div class="form-row">
+                {% for i in range(1, 10) %}
+                <div class="image-frame">
+                    <label for="imagem{{i}}">Imagem {{i}}:</label><br>
+                    <input type="file" id="imagem{{i}}" name="imagem{{i}}" accept="image/*"><br>
+                    <!-- Espaço para mostrar uma prévia da imagem, se quiser -->
+                    <img id="preview{{i}}" src="#" alt="Prévia da imagem {{i}}" style="display:none;">
+                    <div class="image-caption">Legenda da imagem {{i}}</div>
+                </div>
+                {% endfor %}
+            </div>
+            </section>
+
+            <!-- Assinatura e data -->
+            <section class="form-section">
+                <h2>9. Assinatura do Terapeuta</h2>
+                <div class="form-group">
+                    <label for="assinatura_terapeuta">Assinatura:</label>
+                    <input type="text" id="assinatura_terapeuta" name="assinatura_terapeuta" required>
+                </div>
+                <div class="form-group">
+                    <label for="data_analise">Data:</label>
+                    <input type="date" id="data_analise" name="data_analise" value="{{ current_date or '' }}" required>
+                </div>
+            </section>
+
+            <button type="submit" class="btn-submit">Salvar Análise</button>
+        </form>
+        {% endif %}
+    </div>
+</body>
+</html>
